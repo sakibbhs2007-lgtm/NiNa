@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NiNa * SPEAKOUT</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071521;--card:#0f2436;--line:#21435c;--text:#e6f6ff;--mute:#8fb3c9;--ice:#7fe3ff;--mint:#7df0c4}
+:root.light{--bg:#eef7fc;--card:#fff;--line:#cbe4f2;--text:#0a2a43;--mute:#547389;--ice:#0877a8;--mint:#0b8a64}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Outfit,system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:16px}
+h1{margin:0;font-size:clamp(30px,8vw,52px);font-weight:800;color:var(--ice)}
+header,.bar,.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{justify-content:space-between;margin-bottom:14px}
+input,select,textarea,button,.btn{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button,.btn{cursor:pointer}
+:focus-visible{outline:2px solid var(--ice)}
+.stats{margin-bottom:12px}
+.stats div{flex:1;min-width:110px;border-left:3px solid var(--ice);padding:4px 10px}
+.stats b{display:block;font-size:26px}
+progress{width:100%;accent-color:var(--mint)}
+.bar{margin:12px 0}
+#search{flex:1;min-width:150px}
+.row{display:flex;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.date{width:104px;flex:none;background:#ffd9e6;color:#5a1733;text-align:center;padding:10px 4px;display:flex;flex-direction:column;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.date b{font-size:36px;line-height:1.1}
+.body{flex:1;min-width:0;padding:12px}
+.body input.topic{width:100%;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.done{border-color:var(--mint)!important;box-shadow:inset 0 -4px var(--mint)}
+.off{opacity:.5}
+.today{outline:2px solid var(--ice)}
+#list button{display:block;width:100%;text-align:left;margin-bottom:6px}
+dialog{width:min(520px,94vw);background:var(--bg);color:var(--text);border:1px solid var(--ice);border-radius:16px}
+dialog::backdrop{background:#000a}
+dialog input:not([type=checkbox]),dialog textarea,dialog select{width:100%;margin:4px 0 10px}
+.file{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.file span{flex:1;overflow-wrap:anywhere}
+input[type=file]{display:none}
+.hero{display:block;text-align:center;padding:20px 12px 18px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#12476b,#0a2a43);color:#e6f6ff}
+.hero button{display:block;margin:0 0 0 auto;font-size:13px}
+.hero h1{font-size:clamp(68px,22vw,128px);line-height:1;color:#fff;letter-spacing:.02em;text-shadow:0 4px 0 #4fb8e0}
+.brand{display:inline-block;margin-top:12px;padding:6px 16px 6px 24px;border-radius:40px;background:#ffd9e6;color:#5a1733;font-weight:800;letter-spacing:.5em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hero p{margin:10px 0 0;color:#bfe3f5}
+.hero h1{font:700 clamp(88px,26vw,160px)/1.3 "Dancing Script",cursive;letter-spacing:0;text-shadow:none;display:inline-block;padding:0 24px;background:linear-gradient(100deg,#fff 35%,#7fe3ff 45%,#ffd9e6 55%,#fff 65%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 6px #0008);animation:write 2.2s ease-out both,shine 4s 2.2s linear infinite}
+.brand{display:table;margin:0 auto;letter-spacing:.2em;padding:6px 18px}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
+.shake{width:38px;height:38px;padding:7px;margin:0 2px;vertical-align:middle;border-radius:50%;background:#0a2a43;fill:none;stroke:#7fe3ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.brand{white-space:nowrap;letter-spacing:.1em}
+.hero h1{animation:write 6s ease-out infinite,shine 4s linear infinite}
+@keyframes write{0%{clip-path:inset(0 100% 0 0)}35%,92%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1f8fb855,transparent 55%),radial-gradient(ellipse at 90% 40%,#7df0c433,transparent 50%),radial-gradient(ellipse at 40% 100%,#f4a9c42e,transparent 55%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.45;background-image:radial-gradient(circle,var(--ice) 1.5px,transparent 2px),radial-gradient(circle,var(--ice) 1px,transparent 1.5px);background-size:120px 120px,70px 70px;animation:snow 12s linear infinite}
+@keyframes snow{to{background-position:0 480px,70px 280px}}
+@media (prefers-reduced-motion:reduce){.hero h1,body::before{animation:none}}
+@media print{.hero h1{animation:none;color:#000;background:none;filter:none}.hero button{display:none}.bar,header button{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button id="theme">Light / Dark</button>
+  <h1>NiNa</h1>
+  <div class="brand">SPEAKOUT <svg class="shake" viewBox="0 0 24 24" role="img" aria-label="handshake"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.500 2.500a1 1 0 1 0 3-3l-3.880-3.880a3 3 0 0 0-4.240 0l-.880.880a1 1 0 1 1-3-3l2.810-2.810a5.790 5.790 0 0 1 7.060-.870l.470.280a2 2 0 0 0 1.420.250L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.500 6.500a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> NiNa</div>
+</header>
+
+<div class="stats" id="stats"></div>
+<progress id="progress" max="100" value="0" aria-label="Course progress"></progress>
+<div class="bar">
+  <button id="prev">Previous</button>
+  <select id="month" aria-label="Month"></select>
+  <button id="nextm">Next</button>
+  <button id="goto">Next class</button>
+</div>
+<div class="bar">
+  <input id="search" type="search" placeholder="Search topic or notes">
+  <select id="filter" aria-label="Filter">
+    <option value="">This month</option><option value="star">Important</option>
+    <option value="pdf">With PDF</option>
+  </select>
+</div>
+<div id="cal"></div>
+<div id="list"></div>
+<p id="msg" role="status"></p>
+<div class="bar">
+  <button id="backup">Download backup</button>
+  <label class="btn">Restore backup<input id="restore" type="file" accept=".json"></label>
+  <button id="csv">Export to Excel (CSV)</button>
+  <button onclick="print()">Print month</button>
+</div>
+</div>
+<dialog id="dlg">
+  <h3 id="title"></h3>
+  <label>Topic<input id="topic"></label>
+  <label>Class notes<textarea id="notes" rows="3"></textarea></label>
+  <label>Status<select id="status"><option value="">Upcoming</option><option value="done">Completed</option><option value="off">No class</option></select></label>
+  <p><label><input type="checkbox" id="star"> Important</label></p>
+  <div id="files"></div>
+  <div class="bar">
+    <label class="btn">Add PDFs<input id="add" type="file" accept="application/pdf" multiple></label>
+    <button id="close">Close</button>
+  </div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const days = [];
+for (let d = new Date(Date.UTC(2026,7,30)); d <= new Date(Date.UTC(2027,10,30)); d.setUTCDate(d.getUTCDate()+1))
+  if ([0,2,4].includes(d.getUTCDay())) days.push(d.toISOString().slice(0,10));
+const fmt = (k,o) => new Date(k+'T00:00:00Z').toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const full = k => fmt(k,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const data = {};
+let db, cur;
+const blank = () => ({topic:'',notes:'',hw:'',status:'',hwdone:false,star:false,files:[]});
+const get = k => data[k] || blank();
+const el = (tag,props,...kids) => { const e = Object.assign(document.createElement(tag),props); e.append(...kids); return e; };
+const today = () => { const n = new Date(); return new Date(n - n.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+const nextKey = () => days.find(k => k >= today()) || days[days.length-1];
+function save(k){
+  if (!db) return;
+  const t = db.transaction('c','readwrite');
+  t.objectStore('c').put(data[k],k);
+  t.onabort = () => $('msg').textContent = 'Could not save. Free some storage space and try again.';
+}
+const cls = k => (get(k).status) + (k===nextKey()?' today':'');
+const label = k => { const r = get(k); return (r.star?'★ ':'') + (r.topic || '') + (r.files.length?' 📄':''); };
+function render(){
+  const all = days.map(get);
+  const off = all.filter(r => r.status==='off').length;
+  const done = all.filter(r => r.status==='done').length;
+  const stats = [['Total classes',days.length-off],['Completed',done],['PDFs',all.reduce((n,r)=>n+r.files.length,0)]];
+  $('stats').replaceChildren(...stats.map(([t,n]) => el('div',{}, el('b',{textContent:n}), t)));
+  $('progress').value = done / (days.length-off || 1) * 100;
+
+  const q = $('search').value.trim().toLowerCase(), f = $('filter').value, m = $('month').value;
+  const hits = days.filter(k => { const r = get(k);
+    if (!q && !f) return k.startsWith(m);
+    return (r.topic+' '+r.notes).toLowerCase().includes(q)
+      && (f!=='star'||r.star) && (f!=='pdf'||r.files.length); });
+  $('list').textContent = hits.length + (q||f ? ' classes found' : ' classes this month');
+  $('cal').replaceChildren(...hits.map(row));
+}
+function row(k){
+  const r = get(k);
+  const topic = el('input',{className:'topic', value:r.topic, placeholder:'Write the class topic'});
+  topic.setAttribute('aria-label','Topic for '+full(k));
+  topic.oninput = () => { (data[k] || (data[k] = blank())).topic = topic.value; save(k); };
+  const up = el('input',{type:'file', accept:'application/pdf', multiple:true});
+  up.onchange = () => { openDay(k); addFiles(up.files); };
+  return el('div',{className:'row '+cls(k), id:'d'+k},
+    el('div',{className:'date'},
+      el('span',{textContent:fmt(k,{weekday:'long'})}),
+      el('b',{textContent:fmt(k,{day:'2-digit'})}),
+      el('span',{textContent:fmt(k,{month:'short',year:'numeric'})})),
+    el('div',{className:'body'}, topic,
+      el('div',{className:'tools'},
+        el('label',{className:'btn'},'Upload PDF',up),
+        el('button',{textContent:'Class notes', onclick:()=>openDay(k)}),
+        el('span',{textContent:(r.star?'★ ':'')+(r.files.length?r.files.length+' PDF':'')}))));
+}
+function openDay(k){
+  cur = k;
+  const r = data[k] || (data[k] = blank());
+  $('title').textContent = full(k);
+  ['topic','notes','status'].forEach(i => $(i).value = r[i]);
+  $('star').checked = r.star;
+  showFiles();
+  $('dlg').showModal();
+}
+function showFiles(){
+  const r = data[cur];
+  $('files').replaceChildren(...r.files.map((f,i) => el('div',{className:'file'},
+    el('span',{textContent:f.name}),
+    el('button',{textContent:'Open', onclick:()=>window.open(URL.createObjectURL(f.blob))}),
+    el('button',{textContent:'Remove', onclick:()=>{ if(confirm('Remove this PDF?')){ r.files.splice(i,1); save(cur); showFiles(); } }}))));
+}
+['topic','notes','status'].forEach(i => $(i).oninput = () => { data[cur][i] = $(i).value; save(cur); });
+['star'].forEach(i => $(i).onchange = () => { data[cur][i] = $(i).checked; save(cur); });
+function addFiles(list){
+  for (const f of list)
+    if (/\.pdf$/i.test(f.name) || f.type==='application/pdf') data[cur].files.push({name:f.name, blob:f});
+  save(cur); showFiles();
+}
+$('add').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('close').onclick = () => $('dlg').close();
+$('dlg').onclose = render;
+[...new Set(days.map(k=>k.slice(0,7)))].forEach(m => $('month').add(new Option(fmt(m+'-01',{month:'long',year:'numeric'}),m)));
+const step = n => { const s = $('month'); s.selectedIndex = Math.max(0, Math.min(s.length-1, s.selectedIndex+n)); render(); };
+$('prev').onclick = () => step(-1);
+$('nextm').onclick = () => step(1);
+$('goto').onclick = () => { const k = nextKey(); $('month').value = k.slice(0,7); openDay(k); };
+$('month').onchange = $('search').oninput = $('filter').onchange = render;
+$('theme').onclick = () => { const l = document.documentElement.classList.toggle('light'); try{localStorage.setItem('nina-light',l?'1':'')}catch{} };
+try{ if(localStorage.getItem('nina-light')) document.documentElement.classList.add('light'); }catch{}
+function download(name,blob){ el('a',{href:URL.createObjectURL(blob), download:name}).click(); }
+const toURL = b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
+$('backup').onclick = async () => {
+  const out = {};
+  for (const [k,r] of Object.entries(data))
+    out[k] = {...r, files: await Promise.all(r.files.map(async f => ({name:f.name, url:await toURL(f.blob)})))};
+  download('nina-speakout-backup.json', new Blob([JSON.stringify(out)]));
+};
+$('restore').onchange = async e => {
+  try {
+    const saved = JSON.parse(await e.target.files[0].text());
+    if (!confirm('Restore this backup? Matching dates will be replaced.')) return;
+    const blobOf = async u => (await fetch(u)).blob();
+    for (const [k,r] of Object.entries(saved)) {
+      if (!days.includes(k)) continue;
+      const files = r.files ? await Promise.all(r.files.map(async f => ({name:f.name, blob:await blobOf(f.url)})))
+        : r.pdf ? [{name:r.name, blob:await blobOf(r.pdf)}] : [];
+      data[k] = {...blank(), topic:r.topic||'', notes:r.notes||'', hw:r.hw||'', status:r.off?'off':r.status||'', hwdone:!!r.hwdone, star:!!r.star, files};
+      save(k);
+    }
+    render();
+  } catch { alert('That file is not a valid backup.'); }
+  finally { e.target.value = ''; }
+};
+$('csv').onclick = () => {
+  const cell = v => '"' + String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""') + '"';
+  const rows = [['Date','Day','Topic','Notes','Status'], ...days.map(k => { const r = get(k);
+    return [k, fmt(k,{weekday:'long'}), r.topic, r.notes, r.status]; })];
+  download('nina-speakout.csv', new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}));
+};
+function start(){ $('month').value = nextKey().slice(0,7); render(); }
+function noSave(){ start(); $('msg').textContent = 'This browser is blocking storage, so nothing will be saved.'; }
+try {
+  const open = indexedDB.open('nina-speakout-v2',1);
+  open.onupgradeneeded = () => open.result.createObjectStore('c');
+  open.onerror = noSave;
+  open.onsuccess = () => {
+    db = open.result;
+    db.transaction('c').objectStore('c').openCursor().onsuccess = e => {
+      const c = e.target.result;
+      if (c) { data[c.key] = c.value; c.continue(); } else start();
+    };
+  };
+} catch { noSave(); }
+</script>
+</body>
+</html>
